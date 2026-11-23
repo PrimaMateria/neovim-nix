@@ -42,6 +42,12 @@ wk.add({
 vim.keymap.set("n", ",do", "<cmd>DiffviewOpen<CR>", { silent = true, desc = "Diffview open" })
 vim.keymap.set("n", ",dh", "<cmd>DiffviewFileHistory %<CR>", { silent = true, desc = "Diffview file history" })
 vim.keymap.set("n", ",dl", "<cmd>DiffviewOpen HEAD^1..HEAD<CR>", { silent = true, desc = "Diffview last commit" })
+vim.keymap.set(
+	"n",
+	",db",
+	"<cmd>DiffviewFileHistory --range=develop..HEAD<CR>",
+	{ silent = true, desc = "Diffview branch commits vs develop" }
+)
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "Diffview*",
