@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Rebuilds the result-{flavor} cache for the given Neovim flavor(s).
+# Usage: ./run/update <flavor> [flavor ...]
+set -euo pipefail
+
+FLAKE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+FLAVORS=(base blog c light pmwebdev puml python rust web)
+
+if [[ $# -eq 0 ]]; then
+  echo "Usage: $(basename "$0") <flavor> [flavor ...]" >&2
+  echo "Flavors: ${FLAVORS[*]}" >&2
+  exit 1
+fi
+
+for FLAVOR in "$@"; do
+  if [[ ! " ${FLAVORS[*]} " =~ " ${FLAVOR} " ]]; then
+    echo "Unknown flavor: ${FLAVOR}" >&2
+    echo "Flavors: ${FLAVORS[*]}" >&2
+    exit 1
+  fi
+done
+
+for FLAVOR in "$@"; do
+  echo "→ Building nvim-${FLAVOR}..."
+  nix build "$FLAKE_DIR#neovim.${FLAVOR}" --out-link "$FLAKE_DIR/result-${FLAVOR}"
+done
+
+echo "→ Done: $*"
