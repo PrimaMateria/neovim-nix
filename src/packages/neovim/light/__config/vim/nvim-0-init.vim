@@ -59,6 +59,9 @@ augroup theme
   autocmd ColorScheme * highlight Pmenu guibg=#1d2021 guifg=#ebdbb2
   autocmd ColorScheme * highlight NormalFloat guifg=#ebdbb2
   autocmd ColorScheme * highlight Comment guifg=#bbbbbb
+  " Treesitter's @comment links to TSComment (base03 #665c54), not Comment,
+  " and that grey is unreadable on the diff add/change backgrounds.
+  autocmd ColorScheme * highlight TSComment guifg=#a89984 gui=italic
 augroup END
 
 " Turn on spell for chosen filetypes

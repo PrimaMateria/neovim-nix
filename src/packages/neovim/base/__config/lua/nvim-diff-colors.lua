@@ -8,12 +8,12 @@
 -- guifg is deliberately left unset: pinning a foreground flattens syntax
 -- highlighting across the whole hunk.
 local colors = {
-	add = "#223a29", -- added line
-	add_text = "#265030", -- added chars    (diffopt inline:char)
-	delete = "#43262a", -- removed line
-	delete_text = "#6d2b2f", -- removed chars
-	neutral = "#2b2f3a", -- changed line, where there is no side to infer
-	neutral_text = "#35435c",
+	add = "#222c25", -- added line
+	add_text = "#2b4031", -- added chars    (diffopt inline:char)
+	delete = "#302325", -- removed line
+	delete_text = "#4d2a2d", -- removed chars
+	neutral = "#25282f", -- changed line, where there is no side to infer
+	neutral_text = "#2f3848",
 	filler_fg = "#4a4340", -- the empty region opposite a hunk
 	filler_bg = "#191b1c",
 }
