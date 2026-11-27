@@ -1,9 +1,13 @@
 require("nvim-treesitter").setup({})
 
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-	callback = function()
-		-- skip special buffers
-		if vim.bo.buftype ~= "" or vim.bo.filetype == "" then
+-- FileType rather than BufRead: diffview/fugitive revision buffers
+-- (diffview://, fugitive://) are loaded via BufReadCmd with buftype=nowrite,
+-- so BufRead never fires for them and they fell back to regex syntax.
+local skip_buftypes = { terminal = true, prompt = true, nofile = true, quickfix = true, help = true }
+
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		if skip_buftypes[vim.bo[args.buf].buftype] or args.match == "" then
 			return
 		end
 
