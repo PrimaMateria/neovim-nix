@@ -48,7 +48,7 @@
     );
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/master";
+    nixpkgs.url = "nixpkgs"; # registry -> nixos-hive's locked rev
     utils.url = "github:numtide/flake-utils";
     haumea = {
       url = "github:nix-community/haumea";
