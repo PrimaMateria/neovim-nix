@@ -11,7 +11,7 @@ require("diffview").setup({
 		view_opened = function(view)
 			local dummy_buf = vim.api.nvim_create_buf(false, true)
 			vim.bo[dummy_buf].bufhidden = "wipe"
-			local footer_win = vim.api.nvim_open_win(dummy_buf, true, { split = "below", win = -1, height = 15 })
+			local footer_win = vim.api.nvim_open_win(dummy_buf, true, { split = "below", win = -1, height = 30 })
 			local claude_buf = terminals.claude_buf()
 
 			vim.api.nvim_win_set_buf(footer_win, claude_buf)
